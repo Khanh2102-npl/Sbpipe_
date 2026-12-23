@@ -1,0 +1,2 @@
+FAIL TC05 line 86: read(r, buf, 1) == 1 && buf[0] == 'x' (errno=11)
+FAIL TC05 line 68: 0 && "child did not block" (errno=0)

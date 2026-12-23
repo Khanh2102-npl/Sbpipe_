@@ -1,0 +1,90 @@
+sbpipe test suite
+root=/home/vboxuser/sbpipe_project
+kernel=7.0.0-44-generic
+start=2026-12-23T12:08:02+00:00
+---- BUILD TEST PROGRAMS ----
+Compiling test_suite...
+Compiling test_stress...
+PASS: userspace test compilation
+---- TC01 ----
+arch=x86_64 kernel=7.0.0-44-generic CPUs=2
+PASS TC01
+---- TC02 ----
+major=239 minor0=0 minor1=1
+PASS TC02
+---- TC03 ----
+PASS TC03
+---- TC04 ----
+PASS TC04
+---- TC05 ----
+PASS TC05
+---- TC06 ----
+PASS TC06
+---- TC07 ----
+PASS TC07
+---- TC08 ----
+PASS TC08
+---- TC09 ----
+PASS TC09
+---- TC10 ----
+PASS TC10
+---- TC11 ----
+PASS TC11
+---- TC12 ----
+PASS TC12
+---- TC13 ----
+PASS TC13
+---- TC14 ----
+PASS TC14
+---- TC15 ----
+PASS TC15
+---- TC16 ----
+PASS TC16
+---- TC17 ----
+major=239 minor0=0 minor1=1
+TC17: starting 4 writers and 4 readers
+TC17: stress running for 60 seconds...
+TC17 stress completed:
+  duration       : 60.01 seconds
+  writers        : 4
+  readers        : 4
+  records written: 3707841
+  records read   : 3707841
+  total bytes    : 237301824
+PASS TC17
+PASS TC17
+---- TC18 ----
+[TC18] Step 1: Load buggy driver
+[TC18] Step 2: Run TC05 against sbpipe_buggy
+FAIL TC05 line 86: read(r, buf, 1) == 1 && buf[0] == 'x' (errno=11)
+FAIL TC05 line 68: 0 && "child did not block" (errno=0)
+PASS: sbpipe_buggy failed TC05 as expected (EAGAIN)
+[TC18] Step 3: Unload buggy driver
+[TC18] Step 4: Load normal sbpipe driver
+[TC18] Step 5: Run TC05 against normal sbpipe
+PASS: normal sbpipe passed TC05
+PASS TC18: buggy driver FAIL, normal driver PASS
+PASS TC18
+---- TC19 ----
+checking invalid capacity=0
+insmod: ERROR: could not insert module /home/vboxuser/sbpipe_project/driver/sbpipe.ko: Invalid parameters
+invalid capacity rejected: 0
+checking invalid capacity=63
+insmod: ERROR: could not insert module /home/vboxuser/sbpipe_project/driver/sbpipe.ko: Invalid parameters
+invalid capacity rejected: 63
+checking valid capacity=4096
+major=239 minor0=0 minor1=1
+checking valid capacity=64
+major=239 minor0=0 minor1=1
+checking valid capacity=65
+major=239 minor0=0 minor1=1
+checking valid capacity=127
+major=239 minor0=0 minor1=1
+checking valid capacity=4093
+major=239 minor0=0 minor1=1
+major=239 minor0=0 minor1=1
+PASS TC19
+---- TC20 ----
+PASS TC20
+SUMMARY: 20/20 PASS, 0/20 FAIL
+end=2026-12-23T12:09:09+00:00
