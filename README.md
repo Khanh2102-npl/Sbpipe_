@@ -228,7 +228,7 @@ Các kết quả kiểm thử được lưu trong thư mục `logs/`.
 | [final_test_run.log](logs/final_test_run.log) | Kết quả chi tiết TC01–TC20 và tổng kết bộ kiểm thử. |
 | [final_dmesg_run.log](logs/final_dmesg_run.log) | Kernel messages trong quá trình kiểm thử. |
 | [buggy_run.log](logs/buggy_run.log) | Kết quả kiểm thử TC05 trên driver có lỗi. |
-| [normal_run.log](logs/normal_run.log) | Kết quả kiểm thử TC05 trên driver bình thường. |
+
 
 Kết quả lần chạy trực tiếp trên Ubuntu host đã ghi nhận:
 
